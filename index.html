@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Becoming Her</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Becoming Her">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#3b1a4c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, personal and warm
+   IDEA her day as a sky: dawn affirmations, sun moving through six reminders, night frequency
+   PICTURE a sun arc across the plum header, six reminder stars on it, the sun at the current hour
+   COLOUR white ground, deep plum sky, coral sun, gold for what's done
+   TYPE Gloock display + Outfit text
+   LAYOUT phone-first single column, tab bar at the foot; same column centred on a laptop */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120a17);--ink:light-dark(#24142c,#f5ecf6);--soft:light-dark(#6d5a75,#b9a6c1);--line:light-dark(#eadfee,#2d1f35);--panel:light-dark(#faf5fb,#1b1122);--sky:light-dark(#3b1a4c,#24102f);--sky2:light-dark(#6a2c5e,#45163f);--sun:#ff7a59;--gold:#ffc65c;--done:light-dark(#e8613f,#ff8a6b)}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2,.disp{font-family:Gloock,Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
+h2{font-size:28px;margin-bottom:6px}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.sky{background:linear-gradient(180deg,var(--sky),var(--sky2));color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.sky .date{opacity:.8;font-size:15px}
+.sky h1{font-size:clamp(30px,7.4vw,44px);margin-top:4px;max-width:15em}
+.fig{position:relative;height:190px;margin-top:8px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 13px Outfit,sans-serif}
+.now{background:var(--bg);border-radius:22px 22px 0 0;margin-top:-6px;padding-top:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.rem .when{color:var(--done);font-weight:600;font-size:14px}
+.rem .txt{font-family:Gloock,Georgia,serif;font-size:24px;line-height:1.2;margin:6px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:0;border-radius:999px;padding:11px 18px;min-height:44px;font-weight:600;background:var(--sky);color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sun{background:var(--sun);color:#2a0f0a}
+.btn:active,.mini:active{transform:scale(.97)}
+.btn:focus-visible,.chip:focus-visible,.check:focus-visible,.mini:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mini{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:7px 13px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.mini.rec-on{background:#d93a3a;border-color:#d93a3a;color:#fff}
+.sec{margin-top:28px}
+.sec>.lead{color:var(--soft);margin-bottom:14px}
+.streak{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.streak .big{font-family:Gloock,serif;font-size:52px;line-height:1;color:var(--done);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;flex:1}
+.grid i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.check{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:8px;min-height:54px}
+.check .box{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--soft);display:grid;place-items:center;color:#fff;font-weight:700}
+.check.on .box{background:var(--done);border-color:var(--done)}
+.check.on span:last-child{opacity:.6;text-decoration:line-through}
+.spiral{width:100%;margin-top:18px;border:0;border-radius:20px;padding:20px;background:var(--sun);color:#2a0f0a;text-align:left;min-height:84px}
+.spiral b{font-family:Gloock,serif;font-weight:400;font-size:26px;display:block;line-height:1.1}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--soft);padding:8px 0;min-height:44px;display:flex;align-items:center}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.ed.two{grid-template-columns:minmax(0,1fr) auto}
+.remed{border-bottom:1px solid var(--line);padding:12px 0}
+.remed .ed{grid-template-columns:auto minmax(0,1fr);margin-bottom:8px}
+input[type=text],input[type=time],input[type=url],textarea,select{font:16px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.x{border:0;background:transparent;color:var(--soft);font-size:22px;width:44px;height:44px;border-radius:50%;flex:none}
+.small{font-size:14px;color:var(--soft)}
+.steps{font-size:15px;color:var(--soft);padding-left:20px;margin:8px 0}
+.steps li{margin-bottom:4px}
+.aff{font-family:Gloock,serif;font-size:23px;line-height:1.2;padding:16px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+.aff .n{color:var(--done);font-size:18px;padding-top:3px}
+.aff span:nth-child(2){flex:1}
+.aff .x{font-size:15px;margin-top:-8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;min-height:44px;font-weight:500}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#fff}
+.msg{background:var(--sky);color:#fff;border-radius:18px;padding:20px;margin-top:14px}
+.msg .disp{font-size:24px;line-height:1.2;margin-bottom:14px}
+.msg .btn{background:#fff;color:var(--sky)}
+.msg .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.entry{border-bottom:1px solid var(--line);padding:12px 0}
+.idea{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0}
+.idea .lock{white-space:nowrap;font-size:14px;color:var(--soft)}
+.night{background:linear-gradient(180deg,#120d3a,#2b1650);color:#efe9ff;border-radius:24px;padding:22px;margin-top:14px}
+.night h2{color:#fff}
+.moon{display:grid;place-items:center;height:190px}
+.moon div{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7e0,#e9d8ff 60%,#b9a4ff);box-shadow:0 0 0 18px rgba(185,164,255,.08),0 0 0 40px rgba(185,164,255,.05)}
+.playing .moon div{animation:glow 10s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 26px rgba(185,164,255,.14),0 0 0 60px rgba(185,164,255,.07)}}
+.night .chip{background:transparent;color:#efe9ff;border-color:rgba(255,255,255,.25)}
+.night .chip.on{background:#efe9ff;color:#1b1245;border-color:#efe9ff}
+.night .btn{background:#efe9ff;color:#1b1245}
+.night a{color:#ffd88a}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabs a{flex:1;max-width:136px;text-align:center;padding:10px 2px 12px;color:var(--soft);text-decoration:none;font-weight:600;font-size:14px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabs a i{width:22px;height:4px;border-radius:2px;background:transparent}
+.tabs a.on{color:var(--ink)}
+.tabs a.on i{background:var(--sun)}
+.ov{position:fixed;inset:0;z-index:10;background:linear-gradient(180deg,#3b1a4c,#1c0c26);color:#fff;overflow-y:auto;padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+.breath{width:170px;height:170px;margin:26px auto;border-radius:50%;background:radial-gradient(circle,var(--sun),#ff7a5900 70%);animation:breathe 14s ease-in-out infinite;display:grid;place-items:center;font-weight:600}
+@keyframes breathe{0%,100%{transform:scale(.6)}28%,42%{transform:scale(1)}}
+.ov h1{font-size:clamp(30px,8vw,42px);margin-bottom:12px}
+.ov .btn{background:#fff;color:#3b1a4c}
+.ov .btn.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.ov .mini{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.ov .mini.rec-on{background:#d93a3a;border-color:#d93a3a}
+.ov input{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.3)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:18px;font-weight:600;z-index:20;max-width:90vw;text-align:center}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.install{background:var(--panel);border:1.5px dashed var(--sun);border-radius:18px;padding:14px 16px;margin-bottom:14px}
+@media(prefers-reduced-motion:reduce){.breath,.playing .moon div{animation:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" id="tabs">
+  <a href="#today" data-t="today"><i></i>Today</a>
+  <a href="#morning" data-t="morning"><i></i>Morning</a>
+  <a href="#journal" data-t="journal"><i></i>Journal</a>
+  <a href="#ideas" data-t="ideas"><i></i>Ideas</a>
+  <a href="#night" data-t="night"><i></i>Night</a>
+</nav>
+<div class="ov" id="ov" hidden></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const PHRASE="You're becoming the woman you need to be.";
+const DEF={
+  settings:{
+    affirm:["My body is at peace and at ease.","I don't stress over the small things.","Everything that happens in my life works in my favor.","Money flows to me easily.","Everything I desire is already mine, and I live in that good faith."],
+    reminders:[
+      {t:"09:00",text:"Everything you want has already happened. It's on its way into your reality.",rec:null},
+      {t:"11:00",text:"Be at peace and at ease. Don't let the small stuff move you.",rec:null},
+      {t:"13:00",text:"Breathe. You're exactly where you need to be.",rec:null},
+      {t:"15:00",text:"Sky Innovations is growing and thriving. It's doing amazing.",rec:null},
+      {t:"17:00",text:"Stay the course. Patience is your superpower. No need to chase, it's already yours.",rec:null},
+      {t:"19:00",text:"Live in good faith. Don't let negativity come over you. "+PHRASE,rec:null}],
+    checklist:[{id:"move",label:"Gym or walk a mile"},{id:"aff",label:"Morning affirmations"},{id:"track",label:"Stayed on my track, no new shiny projects"},{id:"food",label:"Ate healthy today"},{id:"med",label:"Night meditation"},{id:"teeth",label:"Brushed teeth and retainers in"}],
+    morningLink:"",morningRec:null,affRec:null,spiralRec:null,nightLink:"",freq:"432",hours:9,vol:0.5,voice:"",rate:0.92},
+  log:{days:{}},ideas:{items:[]},journal:{entries:[]}
+};
+const SPIRAL="Pause. You don't need fifteen new things. You need the one path you're already on. Everything you want has already happened, and it's on its way. Consistency in the little things is what opens the doors. "+PHRASE;
+const STORIES=[
+  ["CEO in Houston","Picture this. It's a weekday morning in Houston and there's no alarm. You wake up slowly in your apartment, the one your business bought, so it's basically free. Sunlight is coming through the big windows and the city is already moving below you. You make your coffee and stand there for a minute, because you still can't quite believe it. Nobody is waiting on you to punch in. Nobody is calling to ask where you are. You are the CEO of a six-figure business, and today runs on your schedule. You open your laptop and the numbers are good. They're better than good. You feel surprised, a little shocked, and so, so proud. Every boring day you stayed on track built this. You did this. And it feels exactly as good as you knew it would."],
+  ["The day I signed","It's done. I signed the deal. I can still see it: the pen in my hand, everyone smiling, the moment it became real. Then the celebration. Balloons everywhere, a beautiful cake, the people I love in one room, laughing and hugging me. Everything was perfect, down to the smallest detail. I remember the feeling in my chest, light and warm and calm all at once, because I knew this was always mine. It didn't surprise God and it didn't surprise the universe. It only surprised the version of me who used to doubt. I'm so grateful. I stayed patient, I stayed consistent, and it came."],
+  ["The woman I became","Picture yourself a year from now, looking back. You kept your word to yourself in the little things. You walked the mile on the days you didn't feel like it. You put your retainers in. You meditated. You parked the shiny ideas instead of chasing them. And somewhere along the way, people started trusting you with bigger things, because you'd become someone who follows through. The doors opened, one after another, exactly like you knew they would. You became the woman you needed to be."]
+];
+const FAITH=[
+  "God and the universe are leading the way. Your job is to keep walking.",
+  "The path is guided. The effort is yours.",
+  "Be grateful for the little things. You have two jobs, which means you get to work. That's a blessing.",
+  "Just because it isn't how you want it yet doesn't mean it isn't good.",
+  "What you appreciate grows. Start with thank you.",
+  "You're being led, not left. Keep showing up.",
+  "Every door you need will open at the right time. Be ready when it does.",
+  "Leading you is God's part. Becoming better is yours.",
+  "What you have today was once something you asked for.",
+  "Ask a little less, give thanks a little more.",
+  "Trust the timing. Do the work. Both are faith."
+];
+const MOODS={
+  overwhelmed:["Overwhelmed",["One thing at a time. You don't have to carry the whole week tonight. Pick the next small step and let the rest wait.","You're overwhelmed because you care. Breathe in for four, out for six. The little things you do today are enough.","Put it down for a minute. Nothing that's meant for you is going anywhere.","Your body is at peace and at ease. Let your shoulders drop and come back to that."]],
+  anxious:["Anxious",["Everything you want has already happened. You're just waiting for it to arrive, so there's nothing to rush.","Anxiety is talking about a future that hasn't come. Right now, in this moment, you're okay.","You've handled every hard day so far. This one isn't different.","Breathe. You're exactly where you need to be."]],
+  frustrated:["Frustrated",["Don't let the small stuff move you. In a month, will this still matter?","Every negative turns into a positive in your life. This one is already working in your favor.","Frustration means you expected more. Keep that standard, and let this moment go.","Feel it, name it, then let it pass. You're bigger than this moment."]],
+  doubting:["Doubting myself",["You stayed when it was boring. That's what consistent people do, and that's who you are.","Look at what you've already built: a business, a career, real skills. Doubt doesn't erase any of it.","You don't need to feel ready. You just need to do today's little things.",PHRASE+" One checked box at a time."]],
+  shiny:["Want to start something new",["Park it. If it's a great idea, it'll still be great in 30 days.","You don't need fifteen new things. You need the one path you're already on.","The rush of starting fades fast. The pride of following through lasts.","How can you be consistent in something new if you're not consistent in what you have? Stay. The doors open from here."]],
+  down:["Down",["Low days are part of it, not a sign you're off track. Be gentle with yourself tonight.","Do one small thing for yourself: a walk, some water, your meditation. Momentum starts small.","Money flows to you. Good things are already on their way, even on the quiet days.","You're allowed to rest. Rest is part of the track."]]
+};
+const COACH="You are a warm personal motivator inside Kyla's private app, Becoming Her. Her core line: \"You're becoming the woman you need to be.\" She believes God and the universe lead the way, and her part is effort, patience, gratitude and consistency in the little things. She tends to spiral into wanting to start lots of new things; her goal is to stay on the track she's already on. Talk to her directly as \"you\" in 3 to 5 short sentences of plain text: no lists, no headings, no emoji. Mention one or two specific things she wrote so she feels heard. Speak about her goals as if they are already happening. Be kind and real, not preachy. If she says she is in danger or thinking of harming herself, gently urge her to reach out to someone she trusts or call or text 988.";
+const FREQS={"432":["432 Hz","Calm mind"],"528":["528 Hz","Body reset"],"delta":["Delta sleep","Deep sleep, headphones"]};
+const KEYS=["settings","log","ideas","journal"];
+const clone=o=>JSON.parse(JSON.stringify(o));
+let S={};KEYS.forEach(k=>S[k]=clone(DEF[k]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fromYmd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const nice=s=>fromYmd(s).toLocaleDateString(undefined,{month:"short",day:"numeric"});
+const t12=t=>{let [h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+(m?":"+pad(m):"")+" "+ap};
+const mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const STANDALONE=navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+
+/* ---------- storage: IndexedDB on this phone (the real record), localStorage as a second copy ---------- */
+const idb={h:null,
+  open(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error("none"));const r=indexedDB.open("becoming-her",1);
+    r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("kv"))d.createObjectStore("kv");if(!d.objectStoreNames.contains("voice"))d.createObjectStore("voice")};
+    r.onsuccess=()=>{this.h=r.result;res()};r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("blocked"))})},
+  run(st,mode,fn){return new Promise((res,rej)=>{const t=this.h.transaction(st,mode);const q=fn(t.objectStore(st));t.oncomplete=()=>res(q?q.result:undefined);t.onerror=t.onabort=()=>rej(t.error)})},
+  get(st,k){return this.run(st,"readonly",s=>s.get(k))},
+  put(st,k,v){return this.run(st,"readwrite",s=>s.put(v,k))},
+  del(st,k){return this.run(st,"readwrite",s=>s.delete(k))},
+  keys(st){return this.run(st,"readonly",s=>s.getAllKeys())}
+};
+const store={ok:false,
+  async init(){
+    const local={};
+    KEYS.forEach(k=>{try{const v=localStorage.getItem("becoming:"+k);if(v){local[k]=1;S[k]=Object.assign(clone(DEF[k]),JSON.parse(v))}}catch(e){}});
+    try{
+      await idb.open();this.ok=true;
+      for(const k of KEYS){const v=await idb.get("kv",k);if(v)S[k]=Object.assign(clone(DEF[k]),v);else if(local[k])await idb.put("kv",k,clone(S[k]))}
+    }catch(e){toast("This phone is only keeping a basic copy. Save a backup now and then.")}
+    try{navigator.storage?.persist?.()}catch(e){}
+  },
+  save(k){
+    try{localStorage.setItem("becoming:"+k,JSON.stringify(S[k]))}catch(e){}
+    if(this.ok)idb.put("kv",k,clone(S[k])).catch(()=>toast("Couldn't save just now."));
+  }
+};
+
+/* ---------- your recorded voice ---------- */
+const vurl={};
+async function voiceURL(id){if(!id||!store.ok)return null;if(vurl[id])return vurl[id];const r=await idb.get("voice",id);if(!r)return null;vurl[id]=URL.createObjectURL(new Blob([r.buf],{type:r.type}));return vurl[id]}
+async function saveVoice(blob,type){if(!store.ok)throw new Error("no storage");const id=uid();await idb.put("voice",id,{type:type||blob.type||"audio/mp4",buf:await blob.arrayBuffer(),d:Date.now()});return id}
+function dropVoice(id){if(!id)return;if(vurl[id]){URL.revokeObjectURL(vurl[id]);delete vurl[id]}if(store.ok)idb.del("voice",id).catch(()=>{})}
+function preloadVoices(){const s=S.settings;[s.affRec,s.spiralRec,...s.reminders.map(r=>r.rec)].forEach(id=>{if(id)voiceURL(id).catch(()=>{})})}
+const vget=k=>k==="aff"?S.settings.affRec:k==="spiral"?S.settings.spiralRec:k.startsWith("rem:")?S.settings.reminders[+k.slice(4)]?.rec:null;
+function vset(k,id){const s=S.settings,old=vget(k);if(k==="aff")s.affRec=id;else if(k==="spiral")s.spiralRec=id;else s.reminders[+k.slice(4)].rec=id;if(old&&old!==id)dropVoice(old);store.save("settings")}
+
+const recSt={key:null,mr:null,t0:0,iv:null,to:null};
+async function recToggle(key){
+  if(recSt.key){recStop();return}
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast("Recording needs a newer iPhone update. You can use a voice memo instead.");return}
+  if(!store.ok){toast("This phone can't store recordings here.");return}
+  stopAll();if(night.playing)nightStop();
+  let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast("The microphone is blocked. Allow it for this app in Settings, then try again.");return}
+  const type=["audio/mp4","audio/aac","audio/webm;codecs=opus","audio/webm"].find(t=>MediaRecorder.isTypeSupported?.(t));
+  let mr;try{mr=new MediaRecorder(stream,type?{mimeType:type}:{})}catch(e){stream.getTracks().forEach(t=>t.stop());toast("Couldn't start recording.");return}
+  const chunks=[];
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=async()=>{
+    stream.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(chunks,{type:(mr.mimeType||type||"audio/mp4").split(";")[0]});
+    if(blob.size<1500){toast("That was too short. Try again.");return}
+    try{const id=await saveVoice(blob);vset(key,id);await voiceURL(id);toast("Saved. It plays your voice now.")}catch(e){toast("Couldn't save that recording.")}
+    refresh();
+  };
+  Object.assign(recSt,{key,mr,t0:Date.now()});
+  mr.start();
+  recSt.iv=setInterval(paintRec,500);recSt.to=setTimeout(recStop,5*60000);
+  refresh();
+}
+function recStop(){if(!recSt.key)return;clearInterval(recSt.iv);clearTimeout(recSt.to);try{if(recSt.mr.state!=="inactive")recSt.mr.stop()}catch(e){}recSt.key=null;refresh()}
+function paintRec(){const s=Math.floor((Date.now()-recSt.t0)/1000);document.querySelectorAll("[data-rectime]").forEach(e=>e.textContent=Math.floor(s/60)+":"+pad(s%60))}
+async function uploadVoice(file,key){
+  if(!file)return;
+  const n=file.name.toLowerCase();
+  const type=file.type&&file.type.startsWith("audio/")?file.type:/\.(m4a|mp4|aac)$/.test(n)?"audio/mp4":/\.mp3$/.test(n)?"audio/mpeg":/\.wav$/.test(n)?"audio/wav":null;
+  if(!type){toast("Use an audio file, like a Voice Memo (.m4a).");return}
+  if(file.size>30e6){toast("That clip is over 30 MB.");return}
+  try{const id=await saveVoice(file,type);vset(key,id);await voiceURL(id);toast("Your voice is saved.")}catch(e){toast("Couldn't save that clip.")}
+  refresh();
+}
+function voiceCtl(key){
+  const id=vget(key);
+  if(recSt.key===key)return `<button class="mini rec-on" data-act="rec" data-k="${key}">■ Stop and save · <span data-rectime>0:00</span></button>`;
+  return `<button class="mini" data-act="rec" data-k="${key}">● ${id?"Record again":"Record my voice"}</button>`+
+    (id?`<button class="mini" data-act="delvoice" data-k="${key}">Remove my voice</button>`
+       :`<label class="mini file">Use a voice memo<input type="file" accept="audio/*,.m4a" data-up="${key}"></label>`);
+}
+
+/* ---------- read-aloud with the phone's own voice ---------- */
+const NOVELTY=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|fred|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+function voicesEn(){try{return speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)&&!NOVELTY.test(v.name))}catch(e){return[]}}
+function pickVoice(){
+  const vs=voicesEn();if(!vs.length)return null;
+  const n=S.settings.voice;if(n){const f=vs.find(v=>v.voiceURI===n);if(f)return f}
+  const loc=(navigator.language||"en-US").toLowerCase();
+  const sc=v=>{const id=v.name+" "+v.voiceURI;return(/premium/i.test(id)?40:0)+(/enhanced/i.test(id)?30:0)+(v.lang.toLowerCase().replace("_","-")===loc?10:0)+(/samantha|ava|allison|susan|zoe|nicky|karen|serena/i.test(v.name)?5:0)};
+  return vs.slice().sort((a,b)=>sc(b)-sc(a))[0];
+}
+let speaking=false,gen=0;
+const player=new Audio();player.playsInline=true;
+player.onended=()=>{speaking=false;paintSpeak()};
+function stopAll(){gen++;try{speechSynthesis.cancel()}catch(e){}player.pause();speaking=false;paintSpeak()}
+function say(text){
+  stopAll();const my=++gen;
+  if(!("speechSynthesis" in window)){toast("This phone can't read aloud here.");return}
+  const parts=(Array.isArray(text)?text:[text]).flatMap(t=>String(t).match(/[^.!?]+[.!?]+["')]*|[^.!?]+$/g)||[]).map(x=>x.trim()).filter(Boolean);
+  if(!parts.length)return;
+  const v=pickVoice();let left=parts.length;
+  const done=()=>{if(my!==gen)return;speaking=false;paintSpeak()};
+  speaking=true;paintSpeak();
+  parts.forEach(p=>{const u=new SpeechSynthesisUtterance(p);if(v){u.voice=v;u.lang=v.lang}u.rate=S.settings.rate||.92;u.onend=()=>{if(--left<=0)done()};u.onerror=()=>{left=0;done()};speechSynthesis.speak(u)});
+}
+function playRec(id,fallback){
+  if(!id){say(fallback);return}
+  const go=url=>{if(!url){say(fallback);return}stopAll();player.src=url;speaking=true;paintSpeak();player.play().catch(()=>{speaking=false;paintSpeak();say(fallback)})};
+  if(vurl[id])go(vurl[id]);else voiceURL(id).then(go,()=>say(fallback));
+}
+function paintSpeak(){document.querySelectorAll("[data-stop]").forEach(b=>b.hidden=!speaking)}
+try{speechSynthesis.onvoiceschanged=()=>{if(tab==="today"&&document.querySelector("details[data-d=voice][open]"))render()}}catch(e){}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3600)}
+
+/* ---------- talk-to-type ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let sr=null,listening=false,srBroken=false;
+function micToggle(){
+  if(listening){try{sr.stop()}catch(e){}return}
+  try{
+    sr=new SR();sr.lang=navigator.language||"en-US";sr.continuous=true;sr.interimResults=false;
+    sr.onresult=e=>{let add="";for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)add+=e.results[i][0].transcript;
+      if(!add)return;const t=document.getElementById("jtext");const base=t?t.value:jDraft;jDraft=(base&&!/\s$/.test(base)?base+" ":base)+add.trim();if(t)t.value=jDraft};
+    sr.onend=()=>{listening=false;paintMic()};
+    sr.onerror=e=>{listening=false;if(e.error==="not-allowed"||e.error==="service-not-allowed"){srBroken=true;toast("Talking isn't allowed here. Use the mic on your keyboard instead.");render()}else paintMic()};
+    sr.start();listening=true;paintMic();
+  }catch(e){srBroken=true;render();toast("Use the mic on your keyboard instead.")}
+}
+function paintMic(){const m=document.getElementById("mic");if(m){m.textContent=listening?"■ Stop listening":"🎙 Talk instead";m.classList.toggle("rec-on",listening)}}
+
+/* ---------- derived ---------- */
+const today=()=>ymd(new Date());
+const doneToday=()=>S.log.days[today()]||[];
+function frac(k){const ids=S.settings.checklist.map(c=>c.id);if(!ids.length)return 0;const d=S.log.days[k]||[];return ids.filter(i=>d.includes(i)).length/ids.length}
+function streak(){let d=new Date(),n=0;if(frac(ymd(d))<1)d=addDays(d,-1);while(frac(ymd(d))===1){n++;d=addDays(d,-1)}return n}
+function currentRem(){const r=[...S.settings.reminders].sort((a,b)=>mins(a.t)-mins(b.t));const now=new Date(),m=now.getHours()*60+now.getMinutes();let c=r[0];r.forEach(x=>{if(mins(x.t)<=m)c=x});return c}
+
+let tab="today",mood=null,lastMsg="",lastAsk="",jDraft="",story=0,jmode="bother",ovOpen=false;
+function faithToday(){const d=new Date();const n=Math.floor((d-new Date(d.getFullYear(),0,1))/864e5);return FAITH[n%FAITH.length]}
+const app=document.getElementById("app");
+
+function vToday(){
+  const st=streak(),dn=doneToday(),c=currentRem(),ri=S.settings.reminders.indexOf(c),s=S.settings;
+  const days=[...Array(28)].map((_,i)=>frac(ymd(addDays(new Date(),i-27))));
+  const vs=voicesEn(),cur=pickVoice();
+  return `<section class="sky"><div class="wrap">
+    <p class="date">${esc(new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}))}</p>
+    <h1>${esc(PHRASE)}</h1>
+    <div class="fig" id="arc"></div></div></section>
+  <section class="now"><div class="wrap">
+    ${IOS&&!STANDALONE?`<div class="install"><p style="font-weight:600">Put this on your home screen</p><p class="small">In Safari, tap the Share button, then <b>Add to Home Screen</b>. After that, always open it from the home screen icon: that copy keeps your streak, journal and recordings.</p></div>`:""}
+    ${c?`<div class="card rem"><p class="when">${esc(t12(c.t))} reminder</p><p class="txt">${esc(c.text)}</p>
+    <div class="row"><button class="btn" data-act="playrem" data-i="${ri}">${c.rec?"Play my voice":"Read it to me"}</button><button class="btn alt" data-stop data-act="stop" hidden>Stop</button></div></div>`:""}
+    <div class="card" style="margin-top:12px;border-left:4px solid var(--gold)"><p class="small" style="font-weight:600">Today's word</p><p class="disp" style="font-size:21px;line-height:1.25;margin:4px 0 10px">${esc(faithToday())}</p><button class="mini" data-act="readword">▶ Read it to me</button></div>
+    <button class="spiral" data-act="spiral"><b>I'm spiraling</b>Tap when you want to start fifteen new things.</button>
+    <div class="sec"><h2>Today's little things</h2>
+      <div class="streak"><div class="big">${st}<span style="font-size:20px"> day${st===1?"":"s"}</span></div>
+      <div class="grid" aria-label="Last 28 days">${days.map(f=>`<i style="background:${f?`color-mix(in srgb,var(--done) ${Math.round(25+f*75)}%,var(--line))`:"var(--line)"}"></i>`).join("")}</div></div>
+      ${s.checklist.map(it=>{const on=dn.includes(it.id);return `<button class="check${on?" on":""}" data-act="tick" data-id="${esc(it.id)}" aria-pressed="${on}"><span class="box">${on?"✓":""}</span><span>${esc(it.label)}</span></button>`}).join("")}
+      ${frac(today())===1?`<p class="small" style="margin-top:8px">All done. That's who you are now.</p>`:""}
+      <details data-d="ck"><summary>Edit checklist</summary>
+        ${s.checklist.map((it,i)=>`<div class="ed two"><input type="text" id="ck-${i}" data-ed="ck" data-i="${i}" value="${esc(it.label)}"><button class="x" data-act="delck" data-i="${i}" aria-label="Remove">×</button></div>`).join("")}
+        <div class="ed two"><input type="text" id="ck-new" placeholder="Add a little thing"><button class="btn alt" data-act="addck">Add</button></div>
+      </details>
+    </div>
+    <div class="sec"><h2>Six reminders</h2><p class="lead">Change the time or words here. Record each one in your own voice and the app plays you instead of the phone voice.</p>
+      ${s.reminders.map((r,i)=>`<div class="remed"><div class="ed"><input type="time" id="rt-${i}" data-ed="rt" data-i="${i}" value="${esc(r.t)}" style="width:auto"><input type="text" id="rx-${i}" data-ed="rx" data-i="${i}" value="${esc(r.text)}"></div>
+        <div class="row" style="gap:8px"><button class="mini" data-act="playrem" data-i="${i}">▶ ${r.rec?"My voice":"Hear it"}</button>${voiceCtl("rem:"+i)}</div></div>`).join("")}
+      <p class="small" style="margin-top:10px">${s.reminders.filter(r=>r.rec).length} of 6 have your voice.</p>
+    </div>
+    <div class="sec"><h2>Get them on your phone</h2><p class="lead">So your phone taps you at each time with the words, even when this app is closed.</p>
+      <div class="row"><button class="btn" data-act="ics">Add all six to my Calendar</button><button class="btn alt" data-act="copyalarms">Copy the list</button></div>
+      <p class="small" style="margin-top:10px">Each one repeats every day with an alert at that time. If you change a time later, delete the old ones in Calendar first (tap one, Delete Event, "Delete All Future Events"), then tap this again.</p>
+      <details data-d="remhow"><summary>Other ways (Reminders app or Shortcuts)</summary>
+        <p class="small"><b>Reminders app</b> (simple, very reliable):</p>
+        <ol class="steps"><li>Tap "Copy the list" above.</li><li>Open Reminders, tap New Reminder, paste one reminder's words.</li><li>Tap the ⓘ, turn on Date and Time, pick the time, set Repeat to Daily.</li><li>Do the same for the other five.</li></ol>
+        <p class="small"><b>Shortcuts</b> (can also read it out loud):</p>
+        <ol class="steps"><li>Open Shortcuts, tap Automation, then +.</li><li>Choose Time of Day, set the time, Daily, and "Run Immediately".</li><li>Add the action "Show Notification" (or "Speak Text") and paste the words.</li><li>Repeat for each time.</li></ol>
+      </details>
+    </div>
+    <div class="sec"><h2>Settings</h2>
+      <details data-d="voice"><summary>Reading voice</summary>
+        ${vs.length?`<select data-ed="voice" aria-label="Reading voice"><option value="">Best voice on this phone${cur&&!s.voice?" ("+esc(cur.name)+")":""}</option>${vs.map(v=>`<option value="${esc(v.voiceURI)}"${s.voice===v.voiceURI?" selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}</select>`:`<p class="small">Your phone's voices are loading. Open this again in a moment.</p>`}
+        <div class="chips">${[[.8,"Slower"],[.92,"Normal"],[1.05,"Faster"]].map(([r,l])=>`<button class="chip${s.rate===r?" on":""}" data-act="rate" data-r="${r}">${l}</button>`).join("")}</div>
+        <div class="row"><button class="mini" data-act="testvoice">▶ Try it</button><button class="mini" data-stop data-act="stop" hidden>Stop</button></div>
+        <p class="small" style="margin-top:10px">For a far more natural voice, download one free: iPhone Settings → Accessibility → Spoken Content → Voices → English, then pick a voice marked Enhanced or Premium. It shows up here after. If you hear nothing, check that your silent switch is off.</p>
+      </details>
+      <details data-d="backup"><summary>Backup</summary>
+        <p class="small">Everything (streak, journal, ideas, your recordings) lives only on this phone. Save a backup to your Files or iCloud Drive now and then, so you never lose it.</p>
+        <div class="row" style="margin-top:10px"><button class="btn alt" data-act="backup">Save a backup</button><label class="btn alt file">Restore a backup<input type="file" accept=".json,application/json" data-restore></label></div>
+      </details>
+    </div>
+  </div></section>`;
+}
+function vMorning(){
+  const s=S.settings;
+  return `<div class="wrap" style="padding-top:calc(env(safe-area-inset-top,0px) + 24px)">
+  <h2 style="font-size:38px">Good morning.</h2><p class="small">Track first, then say your five out loud.</p>
+  <div class="sec card"><p class="when" style="color:var(--done);font-weight:600">1 · Your morning track</p>
+    ${s.morningLink?`<p style="margin:8px 0 12px"><a class="btn" href="${esc(s.morningLink)}" target="_blank" rel="noopener">Open my affirmation track</a></p>`:`<p class="small" style="margin:8px 0">Paste the link to your Billy Carson affirmation track (YouTube or Spotify).</p>`}
+    <input type="url" id="mlink" data-ed="mlink" placeholder="https://..." value="${esc(s.morningLink)}">
+  </div>
+  <div class="sec"><p class="when" style="color:var(--done);font-weight:600">2 · Say these out loud</p>
+    ${s.affirm.map((a,i)=>`<div class="aff"><span class="n">${i+1}</span><span>${esc(a)}</span><button class="x" data-act="readone" data-i="${i}" aria-label="Read this one">▶</button></div>`).join("")}
+    <div class="row" style="margin-top:16px"><button class="btn" data-act="readaff">${s.affRec?"Play my voice":"Read them to me"}</button><button class="btn alt" data-stop data-act="stop" hidden>Stop</button>
+    <button class="btn sun" data-act="affdone">${doneToday().includes("aff")?"Done ✓":"I said them"}</button></div>
+    <div class="row" style="margin-top:12px;gap:8px">${voiceCtl("aff")}</div>
+    <p class="small" style="margin-top:6px">Record yourself saying all five. Then "Play my voice" plays you.</p>
+    <details data-d="aff"><summary>Edit affirmations</summary>
+      ${s.affirm.map((a,i)=>`<div class="ed two" style="grid-template-columns:minmax(0,1fr)"><input type="text" id="af-${i}" data-ed="af" data-i="${i}" value="${esc(a)}"></div>`).join("")}
+    </details>
+  </div>
+  <div class="sec"><p class="when" style="color:var(--done);font-weight:600">3 · Picture this</p><p class="small">Close your eyes and feel it as if it already happened.</p>
+    <div class="chips">${STORIES.map(([t],i)=>`<button class="chip${story===i?" on":""}" data-act="story" data-i="${i}">${esc(t)}</button>`).join("")}</div>
+    <div class="msg" style="margin-top:4px"><p style="font-size:18px;line-height:1.6;margin-bottom:16px">${esc(STORIES[story][1])}</p>
+    <div class="row"><button class="btn" data-act="readstory">Read it to me</button><button class="btn" data-stop data-act="stop" hidden>Stop</button></div></div>
+  </div>
+  <div class="sec card" style="border-left:4px solid var(--gold)"><p class="small" style="font-weight:600">Today's word</p><p class="disp" style="font-size:22px;line-height:1.25;margin:4px 0 10px">${esc(faithToday())}</p><button class="mini" data-act="readword">▶ Read it to me</button></div>
+  </div>`;
+}
+function vJournal(){
+  const e=S.journal.entries,day=jmode==="day";
+  const ready=day?true:!!mood;
+  const canTalk=SR&&!srBroken;
+  return `<div class="wrap" style="padding-top:calc(env(safe-area-inset-top,0px) + 24px)">
+  <div class="chips" style="margin-top:0"><button class="chip${!day?" on":""}" data-act="jmode" data-k="bother">Something's bothering me</button><button class="chip${day?" on":""}" data-act="jmode" data-k="day">End of day</button></div>
+  <h2 style="font-size:38px">${day?"How did today go?":"What's bothering you?"}</h2>
+  <p class="small">${day?"Your summary of the day. Dump every thought out of your brain so you can rest.":"Get it out of your head. Nobody sees this but you."}</p>
+  <div class="sec"><textarea id="jtext" style="min-height:${day?200:120}px" placeholder="${day?"Today I...":"Type or talk it out..."}">${esc(jDraft)}</textarea>
+    <div class="row" style="margin-top:8px">${canTalk?`<button class="mini${listening?" rec-on":""}" id="mic" data-act="mic">${listening?"■ Stop listening":"🎙 Talk instead"}</button>`:""}</div>
+    <p class="small" style="margin-top:6px">${canTalk?"If that doesn't pick you up, tap":"To talk instead of type, tap"} the mic on your keyboard. It types out exactly what you say.</p>
+    ${day?"":`<p style="margin-top:16px;font-weight:600">How are you feeling?</p>
+    <div class="chips">${Object.entries(MOODS).map(([k,[l]])=>`<button class="chip${mood===k?" on":""}" data-act="mood" data-k="${k}" aria-pressed="${mood===k}">${l}</button>`).join("")}</div>`}
+    <button class="btn sun" style="margin-top:${day?14:0}px${ready?"":";opacity:.5"}" data-act="encourage" ${ready?"":"disabled"}>${day?"Save my day":"Encourage me"}</button>
+    ${lastMsg?`<div class="msg"><p class="disp">${esc(lastMsg)}</p><div class="row"><button class="btn" data-act="readmsg">Read it to me</button><button class="btn" data-stop data-act="stop" hidden>Stop</button></div>
+      ${lastAsk?`<p style="font-size:14px;opacity:.8;margin-top:14px">Want a longer reply about what you wrote? Your free Claude account can do it.</p><div class="row" style="margin-top:8px"><button class="btn alt" data-act="askclaude">Ask Claude (free)</button></div>`:""}</div>`:""}
+  </div>
+  ${e.length?`<details data-d="past"><summary>Past entries (${e.length})</summary>${e.map(x=>`<div class="entry"><p class="small">${esc(new Date(x.d).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))} · ${esc(x.kind==="day"?"End of day":MOODS[x.mood]?.[0]||"")}</p>${x.text?`<p style="white-space:pre-wrap">${esc(x.text)}</p>`:""}<p class="small" style="font-style:italic;margin-top:4px">${esc(x.msg)}</p></div>`).join("")}</details>`:""}
+  </div>`;
+}
+function coachPrompt(text,kind,m){
+  const task=kind==="day"?"This is her end-of-day brain dump. Acknowledge what went well, name one thing from it to be grateful for, and if she mentions struggles, normalize them and point her gently back to tomorrow's little things.":"She is feeling: "+(MOODS[m]?.[0]||"unsettled")+". Help her feel better and remind her she's on track.";
+  return COACH+"\n\n"+task+"\n\nWhat she wrote:\n"+(text||"(nothing written, just the feeling)");
+}
+function askClaude(){
+  if(!lastAsk)return;
+  try{navigator.clipboard?.writeText(lastAsk)}catch(e){}
+  window.open(lastAsk.length<6000?"https://claude.ai/new?q="+encodeURIComponent(lastAsk):"https://claude.ai/new","_blank","noopener");
+  toast("Copied too. If Claude opens empty, paste it in.");
+}
+function vIdeas(){
+  const t=today(),items=S.ideas.items;
+  return `<div class="wrap" style="padding-top:calc(env(safe-area-inset-top,0px) + 24px)">
+  <h2 style="font-size:38px">Idea parking lot</h2><p class="small">Parked, not lost. Each idea unlocks after 30 days. If it still feels right then, it's real.</p>
+  <div class="sec ed two"><input type="text" id="idea-new" placeholder="The shiny new idea"><button class="btn" data-act="park">Park it</button></div>
+  <div>${items.length?items.map((x,i)=>{const open=x.opens<=t;return `<div class="idea"><div><p>${esc(x.text)}</p><p class="small">Parked ${esc(nice(x.parked))}</p></div>
+    ${open?`<div class="row" style="flex:none"><button class="btn alt" data-act="repark" data-i="${i}" style="font-size:14px">30 more days</button><button class="x" data-act="letgo" data-i="${i}" aria-label="Let it go">×</button></div>`:`<span class="lock">Opens ${esc(nice(x.opens))}</span>`}</div>`}).join(""):`<p class="small" style="margin-top:14px">Nothing parked. That's a good sign.</p>`}</div>
+  </div>`;
+}
+function vNight(){
+  const s=S.settings;
+  return `<div class="wrap" style="padding-top:calc(env(safe-area-inset-top,0px) + 16px)">
+  <div class="night${night.playing?" playing":""}"><h2>Night frequency</h2><p style="opacity:.8">One tap. It plays until the timer ends, even with your screen locked.</p>
+    <div class="moon"><div></div></div>
+    <div class="chips">${Object.entries(FREQS).map(([k,[a,b]])=>`<button class="chip${s.freq===k?" on":""}" data-act="freq" data-k="${k}">${a} · ${b}</button>`).join("")}</div>
+    <div class="chips">${[0.5,1,3,9].map(h=>`<button class="chip${s.hours===h?" on":""}" data-act="hours" data-h="${h}">${h<1?"30 min":h+" hr"}</button>`).join("")}</div>
+    <label class="small" style="color:#cfc4ec" for="vol">Volume</label><input type="range" id="vol" min="0.1" max="1" step="0.05" value="${s.vol}">
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="night">${night.playing?"Stop":"Play"}</button><span id="left" style="opacity:.85">${night.playing?leftText():""}</span></div>
+    <p class="small" style="color:#cfc4ec;margin-top:16px">If it ever stops when your screen locks, use a full 9-hour track instead: <a href="https://www.youtube.com/results?search_query=432+hz+sleep+9+hours" target="_blank" rel="noopener">find one on YouTube</a>${s.nightLink?` or <a href="${esc(s.nightLink)}" target="_blank" rel="noopener">open your saved one</a>`:""}.</p>
+    <input type="url" id="nlink" data-ed="nlink" placeholder="Save your favorite 9-hour link" value="${esc(s.nightLink)}" style="margin-top:10px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.25)">
+  </div>
+  <p class="small" style="margin-top:14px">Delta sleep uses two slightly different tones, one per ear, so it needs headphones. Turn your phone's volume buttons down if it's too loud even at the lowest setting here.</p>
+  <button class="check${doneToday().includes("med")?" on":""}" style="margin-top:14px" data-act="tick" data-id="med"><span class="box">${doneToday().includes("med")?"✓":""}</span><span>Night meditation</span></button>
+  <button class="check${doneToday().includes("teeth")?" on":""}" data-act="tick" data-id="teeth"><span class="box">${doneToday().includes("teeth")?"✓":""}</span><span>Brushed teeth and retainers in</span></button>
+  </div>`;
+}
+
+/* ---------- night tone: a 10 s seamless loop made on the phone, played by an audio element so it keeps going when locked ---------- */
+const night={audio:new Audio(),playing:false,end:0,url:null,iv:null};
+night.audio.loop=true;night.audio.playsInline=true;
+function makeTone(kind,vol){
+  const sr=22050,secs=10,n=sr*secs,buf=new ArrayBuffer(44+n*4),v=new DataView(buf);
+  const w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+  w(0,"RIFF");v.setUint32(4,36+n*4,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,2,true);v.setUint32(24,sr,true);v.setUint32(28,sr*4,true);v.setUint16(32,4,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*4,true);
+  const P=2*Math.PI;
+  for(let i=0;i<n;i++){
+    const t=i/sr,sw=.85+.15*Math.sin(P*.1*t),a=vol*.45*sw;let L,R;
+    if(kind==="delta"){L=Math.sin(P*200*t);R=Math.sin(P*202*t)}
+    else{const f=kind==="528"?528:432;L=R=Math.sin(P*f*t)*.65+Math.sin(P*f/2*t)*.35}
+    v.setInt16(44+i*4,L*a*32767,true);v.setInt16(46+i*4,R*a*32767,true);
+  }
+  return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+}
+function leftText(){const ms=night.end-Date.now();if(ms<=0)return"";const h=Math.floor(ms/36e5),m=Math.round(ms%36e5/6e4);return (h?h+" hr ":"")+m+" min left"}
+function nightLoad(){const old=night.url;night.url=makeTone(S.settings.freq,S.settings.vol);night.audio.src=night.url;if(old)URL.revokeObjectURL(old)}
+function nightMeta(){
+  if(!("mediaSession" in navigator))return;
+  try{const [a,b]=FREQS[S.settings.freq];navigator.mediaSession.metadata=new MediaMetadata({title:a+" · "+b,artist:"Becoming Her",artwork:[{src:"icon-512.png",sizes:"512x512",type:"image/png"}]});
+    navigator.mediaSession.setActionHandler("pause",()=>nightStop());
+    navigator.mediaSession.setActionHandler("stop",()=>nightStop());
+    navigator.mediaSession.setActionHandler("play",()=>{if(Date.now()<night.end)night.audio.play().then(()=>{night.playing=true;if(tab==="night")render()}).catch(()=>{});else nightStart()});
+  }catch(e){}
+}
+function nightStart(){stopAll();if(recSt.key)recStop();nightLoad();night.audio.play().then(()=>{night.playing=true;night.end=Date.now()+S.settings.hours*36e5;nightMeta();clearInterval(night.iv);night.iv=setInterval(nightCheck,30000);render()}).catch(()=>toast("Tap Play again to start the sound."))}
+function nightCheck(){if(!night.playing)return;if(Date.now()>=night.end)nightStop();else{const l=document.getElementById("left");if(l)l.textContent=leftText()}}
+function nightStop(){night.audio.pause();night.playing=false;clearInterval(night.iv);if(tab==="night")render()}
+night.audio.addEventListener("timeupdate",()=>{if(night.playing&&Date.now()>=night.end)nightStop()});
+
+/* ---------- sun arc picture ---------- */
+let ro=null;
+function drawArc(){
+  const box=document.getElementById("arc");if(!box)return;
+  const W=box.clientWidth,H=box.clientHeight,x0=14,x1=W-14,base=H-34,amp=H-62;
+  const X=h=>x0+(h-6)/16*(x1-x0),Y=h=>base-Math.sin(Math.PI*(h-6)/16)*amp;
+  const now=new Date(),nh=now.getHours()+now.getMinutes()/60,ch=Math.min(22,Math.max(6,nh));
+  const pts=a=>{let p=[];for(let h=a[0];h<=a[1]+1e-6;h+=.25)p.push(X(h).toFixed(1)+","+Y(h).toFixed(1));return p.join(" ")};
+  const rs=S.settings.reminders.map(r=>mins(r.t)/60).filter(h=>h>=6&&h<=22);
+  const narrow=W<420;
+  let s=`<line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="rgba(255,255,255,.25)"/>
+  <polyline points="${pts([6,22])}" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-dasharray="3 6"/>
+  ${ch>6?`<polyline points="${pts([6,ch])}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>`:""}`;
+  rs.forEach(h=>{const past=h<=nh;s+=`<circle cx="${X(h)}" cy="${Y(h)}" r="7" fill="${past?"var(--gold)":"var(--sky)"}" stroke="${past?"var(--gold)":"rgba(255,255,255,.7)"}" stroke-width="2"/>
+    <text x="${X(h)}" y="${base+22}" text-anchor="middle" fill="rgba(255,255,255,.8)">${narrow?((Math.floor(h)%12)||12):t12(pad(Math.floor(h))+":"+pad(Math.round(h%1*60)))}</text>`});
+  if(nh>=6&&nh<=22)s+=`<circle cx="${X(ch)}" cy="${Y(ch)}" r="30" fill="var(--sun)" opacity=".18"/><circle cx="${X(ch)}" cy="${Y(ch)}" r="17" fill="var(--sun)"/>`;
+  else s+=`<circle cx="${W-40}" cy="40" r="16" fill="#f3e9ff"/><circle cx="${W-33}" cy="34" r="14" fill="var(--sky)"/><text x="${W-64}" y="45" text-anchor="end" fill="rgba(255,255,255,.85)">Rest. Tomorrow you go again.</text>`;
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Your day as a sun arc with six reminders">${s}</svg>`;
+}
+
+function render(){
+  const openD=[...document.querySelectorAll("#app details[data-d][open]")].map(d=>d.dataset.d);
+  const v={today:vToday,morning:vMorning,journal:vJournal,ideas:vIdeas,night:vNight}[tab]||vToday;
+  app.innerHTML=v();
+  openD.forEach(k=>{const d=app.querySelector(`details[data-d="${k}"]`);if(d)d.open=true});
+  document.querySelectorAll("#tabs a").forEach(a=>a.classList.toggle("on",a.dataset.t===tab));
+  if(ro){ro.disconnect();ro=null}
+  const box=document.getElementById("arc");if(box){ro=new ResizeObserver(drawArc);ro.observe(box)}
+  paintSpeak();if(recSt.key)paintRec();
+}
+function refresh(){render();if(ovOpen)openSpiral()}
+
+function tick(id){const k=today(),d=S.log.days[k]||[];S.log.days[k]=d.includes(id)?d.filter(x=>x!==id):[...d,id];store.save("log");render()}
+function park(text){text=(text||"").trim();if(!text)return false;const t=today();S.ideas.items.unshift({id:uid(),text,parked:t,opens:ymd(addDays(new Date(),30))});store.save("ideas");return true}
+
+function openSpiral(){
+  const ov=document.getElementById("ov");
+  const wasOpen=ov.querySelector("details[open]")!=null;
+  ov.innerHTML=`<div class="wrap"><h1>Pause. You're not behind.</h1><p style="opacity:.85">You don't need fifteen new things. You need the one path you're already on.</p>
+  <div class="breath" aria-hidden="true">breathe</div>
+  <p style="text-align:center;opacity:.8;margin-bottom:18px">In for four, hold, out for six.</p>
+  <div class="row" style="justify-content:center"><button class="btn" data-act="spiralplay">${S.settings.spiralRec?"Hear my voice":"Hear my reminder"}</button><button class="btn alt" data-stop data-act="stop" hidden>Stop</button></div>
+  <p style="margin-top:26px;font-weight:600">Got a shiny new idea? Park it for 30 days.</p>
+  <div class="ed two" style="margin-top:8px"><input type="text" id="sp-idea" placeholder="The idea"><button class="btn alt" data-act="sppark">Park it</button></div>
+  <div class="row" style="margin-top:22px"><button class="btn" data-act="spclose">I'm back on my track</button></div>
+  <details style="border-color:rgba(255,255,255,.2)"${wasOpen||recSt.key==="spiral"?" open":""}><summary style="color:rgba(255,255,255,.75)">My voice for this button</summary>
+  <p class="small" style="color:rgba(255,255,255,.75);margin-bottom:10px">Record yourself telling yourself to stay on track. Then this button plays you.</p>
+  <div class="row" style="gap:8px">${voiceCtl("spiral")}</div></details></div>`;
+  ov.hidden=false;ovOpen=true;paintSpeak();if(recSt.key)paintRec();
+}
+
+/* ---------- reminders into Calendar ---------- */
+const icsEsc=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n");
+const fold=l=>{const o=[];while(l.length>73){o.push(l.slice(0,73));l=" "+l.slice(73)}o.push(l);return o.join("\r\n")};
+function makeIcs(){
+  const day=ymd(new Date()).replace(/-/g,""),stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  const url=location.href.split("#")[0];
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Becoming Her//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  S.settings.reminders.forEach((r,i)=>L.push("BEGIN:VEVENT","UID:becoming-her-reminder-"+(i+1)+"-"+stamp+"@becoming-her","DTSTAMP:"+stamp,"DTSTART:"+day+"T"+r.t.replace(":","")+"00","DURATION:PT5M","RRULE:FREQ=DAILY",
+    "SUMMARY:"+icsEsc(r.text),"DESCRIPTION:"+icsEsc(PHRASE),...(/^https:/.test(url)?["URL:"+url]:[]),"TRANSP:TRANSPARENT",
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(r.text),"TRIGGER:PT0M","END:VALARM","END:VEVENT"));
+  L.push("END:VCALENDAR");
+  return L.map(fold).join("\r\n")+"\r\n";
+}
+function openIcs(){
+  const ics=makeIcs();
+  const a=document.createElement("a");
+  a.href=IOS?"data:text/calendar;charset=utf-8,"+encodeURIComponent(ics):URL.createObjectURL(new Blob([ics],{type:"text/calendar"}));
+  if(!IOS)a.download="becoming-her-reminders.ics";
+  document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),1000);
+  toast("Tap \"Add All\" when your phone asks.");
+}
+
+/* ---------- backup ---------- */
+function b64(buf){let s="";const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)}
+function unb64(s){const bin=atob(s),b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b.buffer}
+async function backup(){
+  const voices={};
+  try{if(store.ok){const ks=await idb.keys("voice");for(const k of ks){const v=await idb.get("voice",k);if(v)voices[k]={type:v.type,b64:b64(v.buf)}}}}catch(e){}
+  const name="becoming-her-backup-"+today()+".json";
+  const file=new File([JSON.stringify({app:"becoming-her",v:1,saved:new Date().toISOString(),data:S,voices})],name,{type:"application/json"});
+  if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});toast("Choose \"Save to Files\" to keep it.");return}catch(e){if(e?.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);
+}
+async function restore(file){
+  if(!file)return;
+  try{
+    const j=JSON.parse(await file.text());if(j.app!=="becoming-her"||!j.data)throw 0;
+    if(!confirm("Replace what's on this phone with the backup from "+(j.saved?new Date(j.saved).toLocaleDateString():"that file")+"?"))return;
+    if(store.ok)for(const [id,v] of Object.entries(j.voices||{}))await idb.put("voice",id,{type:v.type,buf:unb64(v.b64),d:Date.now()});
+    KEYS.forEach(k=>{if(j.data[k]){S[k]=Object.assign(clone(DEF[k]),j.data[k]);store.save(k)}});
+    preloadVoices();render();toast("Backup restored.");
+  }catch(e){toast("That file isn't a Becoming Her backup.")}
+}
+
+/* ---------- taps ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,i=+b.dataset.i,s=S.settings;
+  if(a==="tick")tick(b.dataset.id);
+  else if(a==="stop")stopAll();
+  else if(a==="playrem"){const r=s.reminders[i];playRec(r.rec,r.text)}
+  else if(a==="readword")say(faithToday());
+  else if(a==="spiral")openSpiral();
+  else if(a==="spiralplay")playRec(s.spiralRec,SPIRAL);
+  else if(a==="spclose"){stopAll();if(recSt.key==="spiral")recStop();document.getElementById("ov").hidden=true;ovOpen=false;render()}
+  else if(a==="sppark"){const inp=document.getElementById("sp-idea");if(park(inp.value)){inp.value="";toast("Parked for 30 days.")}}
+  else if(a==="rec")recToggle(b.dataset.k);
+  else if(a==="delvoice"){if(confirm("Remove your recording? It goes back to the phone voice."))vset(b.dataset.k,null),refresh()}
+  else if(a==="delck"){s.checklist.splice(i,1);store.save("settings");render()}
+  else if(a==="addck"){const v=document.getElementById("ck-new").value.trim();if(v){s.checklist.push({id:uid(),label:v});store.save("settings");render()}}
+  else if(a==="copyalarms"){const txt=[...s.reminders].sort((x,y)=>mins(x.t)-mins(y.t)).map(r=>t12(r.t)+"  "+r.text).join("\n");
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Copied."),()=>toast("Copy didn't work here. The list is on screen."))}
+  else if(a==="ics")openIcs();
+  else if(a==="readaff"){if(s.affRec)playRec(s.affRec,s.affirm);else say(s.affirm)}
+  else if(a==="readone")say(s.affirm[i]);
+  else if(a==="story"){story=i;stopAll();render()}
+  else if(a==="readstory")say(STORIES[story][1]);
+  else if(a==="affdone"){if(!doneToday().includes("aff"))tick("aff")}
+  else if(a==="mood"){jDraft=document.getElementById("jtext")?.value??jDraft;mood=b.dataset.k;render()}
+  else if(a==="jmode"){jDraft=document.getElementById("jtext")?.value??jDraft;jmode=b.dataset.k;lastMsg="";lastAsk="";render()}
+  else if(a==="encourage"){
+    const day=jmode==="day";if(!day&&!mood)return;
+    const txt=document.getElementById("jtext").value.trim();if(day&&!txt){toast("Write or talk about your day first.");return}
+    if(listening)try{sr.stop()}catch(e){}
+    let r;
+    if(day)r=FAITH[Math.floor(Math.random()*FAITH.length)]+" Rest well. Tomorrow you do the little things again.";
+    else{const pool=MOODS[mood][1].filter(m=>m!==lastMsg);r=pool[Math.floor(Math.random()*pool.length)]}
+    lastMsg=r;lastAsk=coachPrompt(txt,jmode,mood);
+    S.journal.entries.unshift({d:new Date().toISOString(),kind:day?"day":"mood",mood:day?null:mood,text:txt,msg:r});S.journal.entries=S.journal.entries.slice(0,500);store.save("journal");jDraft="";render()}
+  else if(a==="readmsg")say(lastMsg);
+  else if(a==="askclaude")askClaude();
+  else if(a==="mic")micToggle();
+  else if(a==="park"){const inp=document.getElementById("idea-new");if(park(inp.value)){render();toast("Parked for 30 days.")}}
+  else if(a==="repark"){const x=S.ideas.items[i];x.opens=ymd(addDays(new Date(),30));store.save("ideas");render()}
+  else if(a==="letgo"){S.ideas.items.splice(i,1);store.save("ideas");render();toast("Let it go. Back to your track.")}
+  else if(a==="freq"){s.freq=b.dataset.k;store.save("settings");if(night.playing){nightLoad();night.audio.play().catch(()=>{});nightMeta()}render()}
+  else if(a==="hours"){s.hours=+b.dataset.h;store.save("settings");if(night.playing)night.end=Date.now()+s.hours*36e5;render()}
+  else if(a==="night"){night.playing?nightStop():nightStart()}
+  else if(a==="rate"){s.rate=+b.dataset.r;store.save("settings");render();say("Everything I desire is already mine.")}
+  else if(a==="testvoice")say(PHRASE);
+  else if(a==="backup")backup();
+});
+document.addEventListener("change",e=>{
+  const el=e.target,s=S.settings,i=+el.dataset.i;
+  if(el.dataset.up){uploadVoice(el.files?.[0],el.dataset.up);return}
+  if(el.hasAttribute("data-restore")){restore(el.files?.[0]);el.value="";return}
+  const ed=el.dataset.ed;if(!ed)return;
+  if(ed==="ck"){const v=el.value.trim();if(v)s.checklist[i].label=v}
+  else if(ed==="rt"&&el.value)s.reminders[i].t=el.value;
+  else if(ed==="rx"&&el.value.trim())s.reminders[i].text=el.value.trim();
+  else if(ed==="af"&&el.value.trim())s.affirm[i]=el.value.trim();
+  else if(ed==="voice"){s.voice=el.value;store.save("settings");say(PHRASE);return}
+  else if(ed==="mlink"||ed==="nlink"){const v=el.value.trim();if(v&&!/^https:\/\//.test(v)){toast("Paste a link that starts with https://");return}s[ed==="mlink"?"morningLink":"nightLink"]=v}
+  store.save("settings");render();
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="jtext")jDraft=e.target.value;
+  if(e.target.id==="vol"){S.settings.vol=+e.target.value;clearTimeout(window._vt);window._vt=setTimeout(()=>{store.save("settings");if(night.playing){nightLoad();night.audio.play().catch(()=>{})}},400)}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&["idea-new","sp-idea","ck-new"].includes(e.target.id)){e.preventDefault();document.querySelector(`[data-act="${e.target.id==="idea-new"?"park":e.target.id==="sp-idea"?"sppark":"addck"}"]`)?.click()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)return;nightCheck();if(tab==="today"&&!document.querySelector("#app input:focus,#app textarea:focus"))render()});
+
+function route(){const h=location.hash.slice(1);const t=["today","morning","journal","ideas","night"].includes(h)?h:"today";if(t!==tab){if(listening)try{sr.stop()}catch(e){}tab=t;render();window.scrollTo(0,0)}}
+window.addEventListener("hashchange",route);
+setInterval(()=>{if(tab==="today"&&!document.querySelector("#app input:focus"))drawArc()},60000);
+
+const h0=location.hash.slice(1);if(["today","morning","journal","ideas","night"].includes(h0))tab=h0;
+store.init().then(()=>{render();preloadVoices()});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
